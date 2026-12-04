@@ -8,30 +8,35 @@ start_x = float(input("Введіть початкове значення інт
 end_x = float(input("Введіть кінцеве значення інтервалу b: "))
 step = float(input("Введіть крок h: "))
 
-count_condition = 0
-product_condition = 1.0     # добуток починаємо з 1, бо 0 * будь-що = 0
-x_value = start_x
+# крок має бути додатним, інакше x ніколи не дійде до кінця інтервалу і цикл не закінчиться
+if step <= 0:
+    print("Крок h має бути додатним числом.")
+else:
+    count_condition = 0
+    product_condition = 1.0     # добуток починаємо з 1, бо 0 * будь-що = 0
+    x_value = start_x
 
-print("\n--- Табулювання функції y = x^3 * ln(1 + x) ---")
-print("-----------------------------------")
-print("|   x   |          y          |")
-print("-----------------------------------")
+    print("\n--- Табулювання функції y = x^3 * ln(1 + x) ---")
+    print("-----------------------------------")
+    print("|   x   |          y          |")
+    print("-----------------------------------")
 
-# step / 2 — запас на похибку дробових чисел, щоб не загубити останню точку
-while x_value <= end_x + step / 2:
-    y_value = x_value ** 3 * math.log(1 + x_value)
-    print(f"| {x_value:^5.2f} | {y_value:^17.4f} |")
-    if y_value < 100:
-        count_condition += 1
-        product_condition *= y_value
-    x_value += step
+    # 1e-9 — крихітний допуск на похибку дробових чисел: останню точку не губимо,
+    # а точок за межами інтервалу не додаємо
+    while x_value <= end_x + 1e-9:
+        y_value = x_value ** 3 * math.log(1 + x_value)
+        print(f"| {x_value:^5.2f} | {y_value:^17.4f} |")
+        if y_value < 100:
+            count_condition += 1
+            product_condition *= y_value
+        x_value += step
 
-print("-----------------------------------")
-print("\n--- Результати умовного обчислення ---")
-print("Умова: y < 100")
-print(f"Кількість значень, що відповідають умові: {count_condition}")
-print(f"Добуток цих значень y: {product_condition:.4f}")
-print("--------------------------------------")
+    print("-----------------------------------")
+    print("\n--- Результати умовного обчислення ---")
+    print("Умова: y < 100")
+    print(f"Кількість значень, що відповідають умові: {count_condition}")
+    print(f"Добуток цих значень y: {product_condition:.4f}")
+    print("--------------------------------------")
 
 # ============ Частина 2. Практичне заняття 7: цикл while ============
 
@@ -81,7 +86,7 @@ print("+--------+-------------------+")
 print("|   x    |         y         |")
 print("+--------+-------------------+")
 x_value = x_start
-while x_value <= x_end + x_step / 2:
+while x_value <= x_end + 1e-9:
     y_value = param_a * x_value ** 3 + param_a ** 2 * (x_value ** 3 - param_b)
     print(f"| {x_value:6.2f} | {y_value:17.4f} |")
     x_value += x_step
